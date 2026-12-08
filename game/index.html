@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151b19">
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aazcAAAAASUVORK5CYII=">
+  <link rel="stylesheet" href="./style.css">
+  <title>Golden Hour Cup</title>
+</head>
+<body>
+  <main id="stadium" aria-label="Golden Hour Cup soccer game">
+    <canvas id="pitch" width="1280" height="800" aria-label="Five-a-side soccer pitch"></canvas>
+    <header class="broadcast">
+      <div class="brand"><span class="sun-mark" aria-hidden="true"></span><span>GOLDEN HOUR<br><strong>CUP</strong></span></div>
+      <div class="scoreboard" aria-label="Scoreboard">
+        <div class="side home"><span class="swatch"></span>HOME</div>
+        <output id="score">0 <span>–</span> 0</output>
+        <div class="side away">AWAY<span class="swatch"></span></div>
+        <div class="match-time"><time id="clock">03:00</time><span id="half">1ST HALF</span></div>
+      </div>
+      <div class="actions">
+        <button id="pause" type="button" title="Pause (P)" aria-label="Pause" aria-pressed="false"><span class="pause-icon" aria-hidden="true"></span></button>
+        <button id="mute" type="button" title="Mute (M)" aria-label="Mute" aria-pressed="false"><span class="sound-icon" aria-hidden="true"></span></button>
+      </div>
+    </header>
+
+    <aside id="announcement" class="announcement" hidden aria-live="polite">
+      <div id="announcement-side"></div><strong id="announcement-title"></strong><span id="announcement-detail"></span>
+    </aside>
+    <section id="overlay" class="overlay" aria-label="Match menu">
+      <div id="title-card" class="card title-card">
+        <p class="eyebrow">5v5 — FIRST TO THE FINAL WHISTLE</p>
+        <h1>Golden Hour<br><em>Cup</em></h1>
+        <div class="title-controls" aria-label="Controls">
+          <span><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> Move</span><span><kbd>SHIFT</kbd> Sprint</span>
+          <span><kbd>X</kbd> Pass</span><span><kbd>SPACE</kbd> Shoot</span>
+          <span><kbd>S</kbd> / <kbd>RMB</kbd> Tackle</span><span><kbd>TAB</kbd> Switch player</span>
+        </div>
+        <button id="begin" class="primary" type="button">Click to begin <b aria-hidden="true">↗</b></button>
+        <p class="mouse-tip">Click a teammate to pass or aim at goal and click to shoot.</p>
+      </div>
+      <div id="pause-card" class="card pause-card" hidden>
+        <p class="eyebrow">GOLDEN HOUR CUP</p><h2>Paused</h2>
+        <button id="resume" class="primary" type="button">Resume match <b aria-hidden="true">↗</b></button>
+      </div>
+      <div id="end-card" class="card end-card" hidden>
+        <p class="eyebrow">FULL TIME</p><h2 id="result"></h2>
+        <p id="final-score" class="final-score"></p>
+        <div class="stat-row"><b id="home-shots"></b><span>Shots on target</span><b id="away-shots"></b></div>
+        <div class="stat-row"><b id="home-share"></b><span>Possession</span><b id="away-share"></b></div>
+        <p id="scorers" class="scorers"></p>
+        <button id="again" class="primary" type="button">Click to play again <b aria-hidden="true">↗</b></button>
+      </div>
+    </section>
+
+    <footer class="touchline">
+      <div id="player-hud" class="player-hud"><span id="shirt-number" class="shirt-number">09</span><div>
+        <strong id="player-name">Vega</strong><div id="stamina" class="stamina" role="meter" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
+      </div></div>
+      <div class="quick-controls"><span><kbd>X</kbd> Pass</span><span><kbd>SPACE</kbd> Shoot</span><span><kbd>SHIFT</kbd> Sprint</span><span><kbd>S</kbd> Tackle</span><span><kbd>TAB</kbd> Switch</span></div>
+      <div id="direction" class="direction">ATTACK <b>→</b></div>
+    </footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
